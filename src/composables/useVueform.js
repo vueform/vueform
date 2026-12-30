@@ -6,7 +6,7 @@ import upperFirst from 'lodash/upperFirst'
 import filter from 'lodash/filter'
 import {
   computed, ref, toRefs, getCurrentInstance, onBeforeMount, onMounted, onBeforeUpdate,
-  onUpdated, onBeforeUnmount, onUnmounted, provide, watch,
+  onUpdated, onBeforeUnmount, onUnmounted, provide, watch, nextTick,
 } from 'vue'
 import MergeClasses from './../utils/mergeClasses'
 import convertFormDataUtil from './../utils/convertFormData'
@@ -1129,6 +1129,9 @@ const base = function(props, context, dependencies = {})
    * @returns {Promise}
    */
   const validate = async () => {
+    // Let reset-triggered watchers finish before explicitly validating elements.
+    await nextTick()
+
     if (!invalid.value && validated.value && shouldValidateOnChange.value) {
       return
     }
