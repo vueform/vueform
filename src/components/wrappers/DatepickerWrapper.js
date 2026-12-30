@@ -129,7 +129,9 @@ export default {
 
       // according to:
       // https://github.com/flatpickr/flatpickr/issues/1019
-      config.static = true
+      if (config.static === undefined) {
+        config.static = true
+      }
 
       return config
     })

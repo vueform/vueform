@@ -74,6 +74,26 @@ describe('DatepickerWrapper', () => {
   })
 
   describe('config', () => {
+    it.each([['date', false], ['dates', false], ['date', true]])('should respect explicit static positioning for %s (%s)', async (type, staticPosition) => {
+      let form = createForm({
+        schema: {
+          el: {
+            type,
+            extendOptions: { static: staticPosition },
+          }
+        }
+      })
+
+      await nextTick()
+
+      let el = form.vm.el$('el')
+      let DatepickerWrapper = el.input
+
+      expect(el.fieldOptions.static).toBe(staticPosition)
+      expect(DatepickerWrapper.config.static).toBe(staticPosition)
+      expect(DatepickerWrapper.datepicker$.config.static).toBe(staticPosition)
+    })
+
     it('should be single by default', async () => {
       let form = createForm({
         schema: {
